@@ -46,20 +46,23 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(length: 255)]
     #[Groups(["profile","share"])]
     private ?string $username = null;
-
-    #[ORM\Column(length: 255)]
-    #[Groups(["profile"])]
-    private ?string $localisation = null;
-
+ 
     #[ORM\OneToOne(inversedBy: 'userImage', cascade: ['persist', 'remove'])]
     #[Groups(["profile"])]
     private ?Image $profileImage = null;
+
+    /**
+     * @var Collection<int, Game>
+     */
+    #[ORM\OneToMany(targetEntity: Game::class, mappedBy: 'creator')]
+    private Collection $games;
+ 
  
 
 
     public function __construct()
     {
-        
+        $this->games = new ArrayCollection();
     }
 
     public function getId(): ?int
@@ -166,18 +169,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
         return $this;
     }
-
-    public function getLocalisation(): ?string
-    {
-        return $this->localisation;
-    }
-
-    public function setLocalisation(string $localisation): static
-    {
-        $this->localisation = $localisation;
-
-        return $this;
-    }
+ 
 
     public function getProfileImage(): ?Image
     {
@@ -190,10 +182,34 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
         return $this;
     }
- 
- 
- 
 
+    /**
+     * @return Collection<int, Game>
+     */
+    public function getGames(): Collection
+    {
+        return $this->games;
+    }
 
+    public function addGame(Game $game): static
+    {
+        if (!$this->games->contains($game)) {
+            $this->games->add($game);
+            $game->setCreator($this);
+        }
 
+        return $this;
+    }
+
+    public function removeGame(Game $game): static
+    {
+        if ($this->games->removeElement($game)) {
+            // set the owning side to null (unless already changed)
+            if ($game->getCreator() === $this) {
+                $game->setCreator(null);
+            }
+        }
+
+        return $this;
+    }
 }

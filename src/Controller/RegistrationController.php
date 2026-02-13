@@ -14,7 +14,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Mime\Address;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Serializer\SerializerImnterface;
+use Symfony\Component\Serializer\SerializerInterface;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use SymfonyCasts\Bundle\VerifyEmail\Exception\VerifyEmailExceptionInterface;
@@ -55,10 +55,7 @@ class RegistrationController extends AbstractController
         if ($userRepository->findOneBy(["username" => $user->getUsername()])) {
             return $this->json(["message" => "Username already used."], 409);
         }
-        // Vérifier que la localisation  est fourni et valide (non vide, pas d'espaces inutiles)
-        if (!$user->getLocalisation() || trim($user->getLocalisation()) === '' || preg_match('/\s/', $user->getLocalisation())) {
-            return $this->json(['message' => "Please enter valid localisation"], 400);
-        }
+     
 
         // Valider l'objet User avec les contraintes Symfony
         $errors = $validator->validate($user);

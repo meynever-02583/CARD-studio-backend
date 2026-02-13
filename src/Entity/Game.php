@@ -7,71 +7,99 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
-
+use Symfony\Component\Serializer\Attribute\Groups;
 #[ORM\Entity(repositoryClass: GameRepository::class)]
 class Game
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
+    #[Groups(["games","game"])]
     private ?int $id = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Groups(["games","game"])]
     private ?string $name = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Groups(["games","game"])]
     private ?string $description = null;
 
     #[ORM\Column]
+    #[Groups(["games","game"])]
     private ?int $playerCount = null;
 
     #[ORM\Column]
+    #[Groups(["games","game"])]
     private ?int $gameCount = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Groups(["games","game"])]
     private ?string $types = null;
 
     #[ORM\Column]
+    #[Groups(["game"])]
     private array $editionHistory = [];
 
     #[ORM\Column]
-    private array $gameGlobalValue = [];
+    #[Groups(["game"])]
+    private array $globalValue = [];
 
     #[ORM\Column]
-    private array $gamePlayerGlobalValue = [];
+    #[Groups(["game"])]
+    private array $playerGlobalValue = [];
 
     #[ORM\Column]
-    private array $gameParams = [];
+    #[Groups(["game","games"])]
+    private array $params = [];
 
     #[ORM\Column]
-    private array $gameEventDemons = [];
+    #[Groups(["game"])]
+    private array $EventDemons = [];
 
     #[ORM\Column]
-    private array $gameEventEvents = [];
+    #[Groups(["game"])]
+    private array $EventEvents = [];
 
     #[ORM\Column]
-    private array $gameEventWithValueEvents = [];
+    #[Groups(["game"])]
+    private array $EventWithValueEvents = [];
 
     #[ORM\Column]
-    private array $gameAssetsCard = [];
+    #[Groups(["game"])]
+    private array $assetsCard = [];
 
     #[ORM\Column]
-    private array $gameAssetsGain = [];
+    #[Groups(["game"])]
+    private array $assetsGain = [];
 
     #[ORM\Column]
-    private array $gameRoles = [];
+    #[Groups(["game"])]
+    private array $roles = [];
 
     /**
      * @var Collection<int, Note>
      */
     #[ORM\OneToMany(targetEntity: Note::class, mappedBy: 'Game', orphanRemoval: true)]
+    #[Groups(["games","game"])]
     private Collection $notes;
 
     /**
      * @var Collection<int, Image>
      */
     #[ORM\OneToMany(targetEntity: Image::class, mappedBy: 'game')]
+    #[Groups(["game"])]
     private Collection $Images;
+
+    #[ORM\ManyToOne(inversedBy: 'games')]
+    #[ORM\JoinColumn(nullable: false)]
+    #[Groups(["game"])]
+    private ?User $creator = null;
+
+    #[ORM\Column]
+    #[Groups(["game"])]
+    private ?bool $isPublic = null;
+ 
 
     public function __construct()
     {
@@ -156,110 +184,110 @@ class Game
         return $this;
     }
 
-    public function getGameGlobalValue(): array
+    public function getglobalValue(): array
     {
-        return $this->gameGlobalValue;
+        return $this->globalValue;
     }
 
-    public function setGameGlobalValue(array $gameGlobalValue): static
+    public function setglobalValue(array $globalValue): static
     {
-        $this->gameGlobalValue = $gameGlobalValue;
+        $this->globalValue = $globalValue;
 
         return $this;
     }
 
-    public function getGamePlayerGlobalValue(): array
+    public function getPlayerGlobalValue(): array
     {
-        return $this->gamePlayerGlobalValue;
+        return $this->playerGlobalValue;
     }
 
-    public function setGamePlayerGlobalValue(array $gamePlayerGlobalValue): static
+    public function setPlayerGlobalValue(array $playerGlobalValue): static
     {
-        $this->gamePlayerGlobalValue = $gamePlayerGlobalValue;
+        $this->playerGlobalValue = $playerGlobalValue;
 
         return $this;
     }
 
-    public function getGameParams(): array
+    public function getParams(): array
     {
-        return $this->gameParams;
+        return $this->params;
     }
 
-    public function setGameParams(array $gameParams): static
+    public function setParams(array $arams): static
     {
-        $this->gameParams = $gameParams;
+        $this->params = $arams;
 
         return $this;
     }
 
-    public function getGameEventDemons(): array
+    public function getEventDemons(): array
     {
-        return $this->gameEventDemons;
+        return $this->EventDemons;
     }
 
-    public function setGameEventDemons(array $gameEventDemons): static
+    public function setEventDemons(array $EventDemons): static
     {
-        $this->gameEventDemons = $gameEventDemons;
+        $this->EventDemons = $EventDemons;
 
         return $this;
     }
 
-    public function getGameEventEvents(): array
+    public function getEventEvents(): array
     {
-        return $this->gameEventEvents;
+        return $this->EventEvents;
     }
 
-    public function setGameEventEvents(array $gameEventEvents): static
+    public function setEventEvents(array $EventEvents): static
     {
-        $this->gameEventEvents = $gameEventEvents;
+        $this->EventEvents = $EventEvents;
 
         return $this;
     }
 
-    public function getGameEventWithValueEvents(): array
+    public function getEventWithValueEvents(): array
     {
-        return $this->gameEventWithValueEvents;
+        return $this->EventWithValueEvents;
     }
 
-    public function setGameEventWithValueEvents(array $gameEventWithValueEvents): static
+    public function setEventWithValueEvents(array $EventWithValueEvents): static
     {
-        $this->gameEventWithValueEvents = $gameEventWithValueEvents;
+        $this->EventWithValueEvents = $EventWithValueEvents;
 
         return $this;
     }
 
-    public function getGameAssetsCard(): array
+    public function getAssetsCard(): array
     {
-        return $this->gameAssetsCard;
+        return $this->assetsCard;
     }
 
-    public function setGameAssetsCard(array $gameAssetsCard): static
+    public function setAssetsCard(array $assetsCard): static
     {
-        $this->gameAssetsCard = $gameAssetsCard;
+        $this->assetsCard = $assetsCard;
 
         return $this;
     }
 
-    public function getGameAssetsGain(): array
+    public function getAssetsGain(): array
     {
-        return $this->gameAssetsGain;
+        return $this->assetsGain;
     }
 
-    public function setGameAssetsGain(array $gameAssetsGain): static
+    public function setAssetsGain(array $assetsGain): static
     {
-        $this->gameAssetsGain = $gameAssetsGain;
+        $this->assetsGain = $assetsGain;
 
         return $this;
     }
 
-    public function getGameRoles(): array
+    public function getRoles(): array
     {
-        return $this->gameRoles;
+        return $this->roles;
     }
 
-    public function setGameRoles(array $gameRoles): static
+    public function setRoles(array $roles): static
     {
-        $this->gameRoles = $gameRoles;
+        $this->roles = $roles;
 
         return $this;
     }
@@ -323,4 +351,28 @@ class Game
 
         return $this;
     }
+
+    public function getCreator(): ?User
+    {
+        return $this->creator;
+    }
+
+    public function setCreator(?User $creator): static
+    {
+        $this->creator = $creator;
+        return $this;
+    }
+
+    public function isPublic(): ?bool
+    {
+        return $this->isPublic;
+    }
+
+    public function setIsPublic(bool $isPublic): static
+    {
+        $this->isPublic = $isPublic;
+
+        return $this;
+    }
+ 
 }
